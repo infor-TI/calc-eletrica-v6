@@ -1,0 +1,683 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="description" content="Calculadora elétrica offline de apoio técnico — Infor-TI">
+<title>Calc-Elétrica 5.0 — Fase 7 | Infor-TI</title>
+<style>
+:root{--bg:#0b0b0b;--card:#151515;--card2:#202020;--line:#383838;--accent:#ff9800;--text:#fff;--muted:#aaa;--ok:#55c878;--danger:#ef5350;--warn:#ffd166}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding-bottom:24px}
+header{position:sticky;top:0;z-index:30;background:#111;padding:14px 15px;border-bottom:2px solid var(--accent);box-shadow:0 2px 12px #000;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header h1{margin:0;color:var(--accent);font-size:23px}header p{margin:4px 0 0;color:#bbb;font-size:13px}.head-actions{display:flex;gap:7px;flex-wrap:wrap}.head-actions button{border:1px solid #555;background:#222;color:#fff;border-radius:8px;padding:9px 11px;cursor:pointer;font-weight:bold}.head-actions button:focus-visible,button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+nav{display:flex;gap:6px;overflow-x:auto;background:#151515;border-bottom:1px solid #333;padding:7px;position:sticky;top:72px;z-index:29}
+nav button{white-space:nowrap;padding:11px 12px;border:0;border-radius:8px;background:#202020;color:#ddd;font-weight:bold;cursor:pointer}nav button.active{background:var(--accent);color:#111}
+main{padding:14px;max-width:1000px;margin:auto}section{display:none}section.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 3px 10px #0004}
+h2{color:var(--accent);margin:0 0 10px;font-size:20px}h3{margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+label{display:block;margin-top:11px;color:#ddd;font-size:14px}
+input,select,textarea{width:100%;padding:12px;margin-top:5px;background:#222;border:1px solid #444;color:#fff;border-radius:8px;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid #ff980055;border-color:var(--accent)}
+button.action{width:100%;margin-top:13px;padding:13px;background:var(--accent);color:#111;border:0;border-radius:9px;font-weight:bold;font-size:15px;cursor:pointer}
+button.secondary{background:#292929;color:#fff}.homebtn{padding:16px 10px;background:#202020;border:1px solid #3a3a3a;color:#fff;border-radius:11px;font-weight:bold;text-align:left;cursor:pointer}
+.homebtn b{display:block;color:var(--accent);font-size:18px;margin-bottom:5px}
+.result{margin-top:13px;padding:14px;background:#0d2415;border:1px solid #2d7a42;border-radius:9px;line-height:1.65;overflow-wrap:anywhere}
+.warning{margin-top:13px;padding:12px;background:#2b210c;border:1px solid #80621d;border-radius:9px;color:#ffd98a;line-height:1.5}
+.error{margin-top:13px;padding:12px;background:#301313;border:1px solid #8a3434;border-radius:9px;color:#ffc1c1;line-height:1.5}
+.small{color:var(--muted);font-size:12px;line-height:1.5}.item{padding:12px;margin-top:8px;background:var(--card2);border-radius:9px;border:1px solid #333;overflow:auto}
+.item button{float:right;background:var(--danger);color:#fff;border:0;padding:5px 9px;border-radius:5px;cursor:pointer}
+.total{font-size:21px;color:var(--accent);font-weight:bold;text-align:right;margin-top:14px}
+.stat{background:#202020;border-radius:10px;padding:12px;text-align:center}.stat b{display:block;color:var(--accent);font-size:20px}
+.check{display:flex;align-items:center;gap:8px;margin-top:10px}.check input{width:auto;margin:0}
+footer{text-align:center;padding:22px 10px;color:#777;border-top:1px solid #222;margin-top:15px}
+.badge{display:inline-block;padding:4px 7px;border-radius:6px;background:#292929;color:#ddd;font-size:11px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}th,td{border:1px solid #444;padding:8px;text-align:left}th{background:#292929;color:var(--accent)}
+.hidden{display:none!important}.muted{color:var(--muted)}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field-help{font-size:12px;color:#aaa;margin:4px 0 0}.statusline{padding:9px 11px;border:1px solid #444;border-radius:8px;background:#202020;color:#ccc;font-size:12px;margin-top:10px}.light-mode{--bg:#f2f3f5;--card:#fff;--card2:#f1f1f1;--line:#d3d3d3;--text:#171717;--muted:#555}.light-mode header,.light-mode nav{background:#fff}.light-mode nav button,.light-mode .homebtn,.light-mode input,.light-mode select,.light-mode textarea,.light-mode .item,.light-mode .stat{background:#f4f4f4;color:#171717;border-color:#ccc}.light-mode label{color:#333}.light-mode .small{color:#555}.large-text{font-size:18px}.large-text label{font-size:16px}.large-text input,.large-text select,.large-text textarea{font-size:18px}
+@media(max-width:650px){.grid3{grid-template-columns:1fr 1fr}.grid,.two-col{grid-template-columns:1fr}header{position:relative}nav{top:0}}
+@media print{body{background:#fff;color:#000}header,nav,button,footer{display:none!important}section{display:none!important}section.active{display:block!important}.card{background:#fff;color:#000;border:1px solid #aaa;box-shadow:none}.result,.warning,.error{background:#fff;color:#000;border:1px solid #777}}
+</style>
+</head>
+<body>
+<header><div><h1>⚡ CALC-ELÉTRICA 5.0</h1><p>Ferramentas de apoio técnico para instalações elétricas • Infor-TI</p></div><div class="head-actions"><button type="button" onclick="alternarTema()" title="Alternar tema claro/escuro">☀/🌙 Tema</button><button type="button" onclick="alternarFonte()" title="Aumentar ou reduzir o texto">A−/A+</button></div></header>
+<nav id="nav">
+<button class="active" onclick="aba('inicio',this)">Início</button>
+<button onclick="aba('ohm',this)">Ohm</button><button onclick="aba('potencia',this)">Potência</button>
+<button onclick="aba('cabo',this)">Cabos</button><button onclick="aba('solar',this)">Solar</button>
+<button onclick="aba('bateria',this)">Bateria</button><button onclick="aba('cargas',this)">Cargas</button><button onclick="aba('protecao',this)">Proteções</button>
+<button onclick="aba('orcamento',this)">Orçamento</button><button onclick="aba('historico',this)">Histórico</button>
+<button onclick="aba('relatorios',this)">Relatórios</button><button onclick="aba('backup',this)">Backup</button><button onclick="aba('avancado',this)">Avançado</button><button onclick="aba('levantamento',this)">Levantamento</button>
+</nav>
+<main>
+<section id="inicio" class="active">
+<div class="card"><h2>⚡ Central de ferramentas</h2><p class="small">Versão 5.0 — Fase 7 • levantamento de campo e estimativa de cabos • funcionamento local/offline • dados armazenados neste navegador/aparelho.</p><div id="statusArmazenamento" class="statusline" role="status">Verificando armazenamento local…</div>
+<div class="grid">
+<button class="homebtn" onclick="abaId('ohm')"><b>Ω Lei de Ohm</b>V, A e resistência</button>
+<button class="homebtn" onclick="abaId('potencia')"><b>⚡ Potência</b>CA mono/trifásica e FP</button>
+<button class="homebtn" onclick="abaId('cabo')"><b>🧵 Cabos</b>Corrente, fatores, proteção e queda</button>
+<button class="homebtn" onclick="abaId('solar')"><b>☀️ Sistema solar</b>Painéis e arranjos série/paralelo</button>
+<button class="homebtn" onclick="abaId('bateria')"><b>🔋 Bateria</b>Associação, energia e autonomia</button>
+<button class="homebtn" onclick="abaId('cargas')"><b>🏠 Quadro de cargas</b>Soma e corrente por tensão</button>
+<button class="homebtn" onclick="abaId('protecao')"><b>🛡️ Proteções</b>Disjuntores, DR, DPS, PE e aterramento</button>
+<button class="homebtn" onclick="abaId('orcamento')"><b>🧾 Orçamento</b>Itens, total e compartilhamento</button>
+<button class="homebtn" onclick="abaId('historico')"><b>🕘 Histórico</b>Últimos cálculos realizados</button>
+<button class="homebtn" onclick="abaId('relatorios')"><b>📄 Relatórios</b>Memorial e impressão em PDF</button>
+<button class="homebtn" onclick="abaId('backup')"><b>💾 Backup</b>Exportar e restaurar dados locais</button>
+<button class="homebtn" onclick="abaId('avancado')"><b>🧰 Ferramentas avançadas</b>Triângulo de potência e conversões</button>
+</div></div>
+<div class="card"><h2>📌 Sobre a revisão 5.0</h2>
+<p>✓ Validação de entradas e correção de cálculos básicos</p><p>✓ Dimensionamento assistido de condutores com métodos de referência e fatores de correção</p>
+<p>✓ Verificação preliminar da relação entre corrente de projeto, disjuntor e capacidade corrigida</p>
+<p>✓ Queda de tensão diferenciada para CA monofásica, bifásica, trifásica e CC</p>
+<p>✓ Verificações elétricas básicas para arranjos fotovoltaicos e baterias</p>
+<div class="warning"><b>Importante:</b> esta ferramenta é de apoio e não substitui projeto, inspeção, consulta às normas ABNT vigentes, dados do fabricante nem responsabilidade de profissional legalmente habilitado. Não use uma bitola sugerida sem verificar todos os critérios aplicáveis, inclusive curto-circuito, seccionamento automático, queda de tensão, instalação e conexões.</div>
+</div></section>
+
+<section id="ohm"><div class="card"><h2>Ω Lei de Ohm</h2><p class="small">Informe exatamente dois valores. O terceiro será calculado.</p>
+<label>Tensão (V)</label><input id="ohmV" type="number" step="any" min="0" placeholder="Ex.: 127">
+<label>Corrente (A)</label><input id="ohmI" type="number" step="any" min="0" placeholder="Ex.: 10">
+<label>Resistência (Ω)</label><input id="ohmR" type="number" step="any" min="0" placeholder="Ex.: 12,7">
+<button class="action" onclick="ohm()">CALCULAR</button><div id="ohmResult"></div></div></section>
+
+<section id="potencia"><div class="card"><h2>⚡ Potência elétrica</h2>
+<div class="grid"><div><label>Tensão (V)</label><input id="potV" type="number" step="any" value="127" min="0.001"></div><div><label>Corrente (A)</label><input id="potI" type="number" step="any" min="0"></div></div>
+<label>Fator de potência (0 a 1)</label><input id="potFP" type="number" step="0.01" min="0" max="1" value="1">
+<label>Tipo de circuito</label><select id="potTipo"><option value="mono">Monofásico</option><option value="tri">Trifásico equilibrado</option></select>
+<button class="action" onclick="potencia()">CALCULAR</button><div id="potResult"></div>
+<p class="small">No trifásico, informe a tensão entre fases e a corrente de linha. Para cargas desequilibradas ou formas de onda não senoidais, a análise exige dados adicionais.</p></div></section>
+
+<section id="cabo"><div class="card"><h2>🧵 Dimensionamento assistido de condutores</h2>
+<div class="warning"><b>Uso correto da tabela:</b> selecione o método de referência conforme a instalação real e consulte a capacidade de condução (Iz) na tabela aplicável da NBR 5410, considerando material, isolação e número de condutores carregados. Informe esse Iz de referência abaixo. A calculadora aplica os fatores informados; ela não inventa uma capacidade tabelada nem declara conformidade normativa automática.</div>
+<div class="grid"><div><label>Potência ativa da carga (W)</label><input id="cargaW" type="number" step="any" min="0.001" placeholder="Ex.: 6800"></div><div><label>Tensão (V)</label><input id="cargaV" type="number" step="any" min="0.001" value="127"></div></div>
+<label>Tipo de circuito</label><select id="circuitoTipo"><option value="mono">CA monofásico (fase-neutro)</option><option value="bi">CA bifásico (fase-fase)</option><option value="tri">CA trifásico equilibrado</option><option value="cc">Corrente contínua (CC)</option></select>
+<div class="grid"><div><label>Fator de potência (CA)</label><input id="caboFP" type="number" step="0.01" min="0.01" max="1" value="1"></div><div><label>Rendimento da carga (0 a 1)</label><input id="caboEta" type="number" step="0.01" min="0.01" max="1" value="1"></div></div>
+<div class="grid"><div><label>Comprimento de ida (m)</label><input id="dist" type="number" step="any" min="0" placeholder="Ex.: 15"></div><div><label>Queda máxima desejada (%)</label><input id="quedaMax" type="number" step="0.1" min="0.1" value="4"></div></div>
+<div class="grid"><div><label>Material do condutor</label><select id="material"><option value="cobre">Cobre</option><option value="aluminio">Alumínio</option></select></div><div><label>Seção a verificar (mm²)</label><select id="secao"><option>1.5</option><option>2.5</option><option>4</option><option>6</option><option>10</option><option>16</option><option>25</option><option>35</option><option>50</option><option>70</option><option>95</option><option>120</option><option>150</option><option>185</option><option>240</option></select></div></div>
+<div class="grid"><div><label>Método de instalação de referência</label><select id="metodo"><option value="A1">A1</option><option value="A2">A2</option><option value="B1" selected>B1</option><option value="B2">B2</option><option value="C">C</option><option value="D1">D1</option><option value="D2">D2</option></select></div><div><label>Isolação</label><select id="isolacao"><option>PVC 70 °C</option><option>XLPE 90 °C</option><option>EPR 90 °C</option></select></div></div>
+<div class="grid"><div><label>Temperatura ambiente (°C)</label><input id="temperatura" type="number" step="1" value="30"></div><div><label>Condutores carregados</label><select id="carregados"><option value="2">2 condutores</option><option value="3">3 condutores</option></select></div></div>
+<div class="grid"><div><label>Fator de temperatura (Ca)</label><input id="fatorTemp" type="number" step="0.01" min="0.01" value="1"></div><div><label>Fator de agrupamento (Cg)</label><input id="fatorGrupo" type="number" step="0.01" min="0.01" value="1"></div></div>
+<div class="grid"><div><label>Outros fatores aplicáveis (Ci)</label><input id="fatorOutros" type="number" step="0.01" min="0.01" value="1"></div><div><label>Iz de referência da tabela (A)</label><input id="izTabela" type="number" step="any" min="0.01" placeholder="Informe conforme NBR 5410"></div></div>
+<div class="grid"><div><label>Disjuntor nominal (A)</label><select id="disjuntor"><option value="auto">Sugerir valor comercial</option><option>6</option><option>10</option><option>13</option><option>16</option><option>20</option><option>25</option><option>32</option><option>40</option><option>50</option><option>63</option><option>80</option><option>100</option><option>125</option><option>160</option><option>200</option><option>250</option><option>315</option><option>400</option></select></div><div><label>Fator de potência para queda (CA)</label><input id="fpQueda" type="number" step="0.01" min="0" max="1" value="1"></div></div>
+<label>Reatância do cabo (Ω/km) — opcional, CA</label><input id="reatancia" type="number" step="any" min="0" value="0.08">
+<button class="action" onclick="dimensionar()">CALCULAR E VERIFICAR</button><div id="caboResult"></div>
+<p class="small">A1/A2/B1/B2/C/D1/D2 são métodos de referência, não uma seleção automática. Os fatores Ca, Cg e Ci devem vir das condições reais e das tabelas normativas aplicáveis. O cálculo de queda apresentado é uma estimativa; em CA usa resistência corrigida e reatância informada, quando disponível. Verifique também seção mínima, neutro, PE, harmônicas, curto-circuito, temperatura dos terminais e critérios de proteção.</p>
+</div></section>
+
+<section id="solar"><div class="card"><h2>☀️ Sistema solar fotovoltaico</h2>
+<div class="grid"><div><label>Potência de cada módulo (Wp)</label><input id="painelW" type="number" min="1" value="610"></div><div><label>Quantidade total de módulos</label><input id="painelQtd" type="number" min="1" step="1" value="3"></div></div>
+<div class="grid"><div><label>Módulos em série por string</label><input id="serie" type="number" min="1" step="1" value="3"></div><div><label>Strings em paralelo</label><input id="paralelo" type="number" min="1" step="1" value="1"></div></div>
+<div class="grid"><div><label>Vmp por módulo (V)</label><input id="vmp" type="number" min="0" step="any" placeholder="Dados do fabricante"></div><div><label>Voc por módulo (V)</label><input id="voc" type="number" min="0" step="any" placeholder="Dados do fabricante"></div></div>
+<div class="grid"><div><label>Imp por módulo (A)</label><input id="imp" type="number" min="0" step="any" placeholder="Dados do fabricante"></div><div><label>Isc por módulo (A)</label><input id="isc" type="number" min="0" step="any" placeholder="Dados do fabricante"></div></div>
+<div class="grid"><div><label>Horas de sol pico/dia</label><input id="hsp" type="number" step="0.1" min="0" value="5"></div><div><label>Rendimento global (%)</label><input id="rend" type="number" step="1" min="1" max="100" value="80"></div></div>
+<label>Tensão nominal do banco (V)</label><select id="solarV"><option>12</option><option selected>24</option><option>48</option></select>
+<h3 style="margin-top:16px;color:var(--accent)">Verificação de compatibilidade com MPPT/inversor</h3>
+<div class="grid"><div><label>Temperatura mínima de projeto (°C)</label><input id="pvTmin" type="number" step="any" value="5"></div><div><label>Coeficiente de Voc (%/°C, normalmente negativo)</label><input id="pvVocCoef" type="number" step="any" value="-0.28"></div></div>
+<div class="grid"><div><label>Tensão máxima CC PV do inversor (V)</label><input id="pvMaxVoc" type="number" min="0" step="any" placeholder="Manual do inversor"></div><div><label>Faixa MPPT mínima (V)</label><input id="pvMpptMin" type="number" min="0" step="any" placeholder="Manual do inversor"></div></div>
+<div class="grid"><div><label>Faixa MPPT máxima (V)</label><input id="pvMpptMax" type="number" min="0" step="any" placeholder="Manual do inversor"></div><div><label>Corrente máxima de entrada PV por MPPT (A)</label><input id="pvMaxI" type="number" min="0" step="any" placeholder="Manual do inversor"></div></div>
+<div class="grid"><div><label>Potência FV máxima admitida (Wp)</label><input id="pvMaxW" type="number" min="0" step="any" placeholder="Manual do inversor"></div><div><label>Quantidade de MPPT independentes</label><input id="pvMpptQty" type="number" min="1" step="1" value="1"></div></div>
+<p class="small">Use os limites da ficha técnica do modelo exato do inversor/controlador. O coeficiente térmico deve ser copiado da ficha do módulo; informe o valor em %/°C.</p>
+<button class="action" onclick="solar()">CALCULAR E VERIFICAR ARRANJO</button><div id="solarResult"></div>
+<p class="small">A validação final do arranjo exige conferir Voc corrigida pela menor temperatura de projeto, faixa MPPT, tensão máxima CC, corrente máxima por entrada e limites do fabricante do inversor/controlador. Não conecte módulos antes dessas verificações.</p></div></section>
+
+<section id="bateria"><div class="card"><h2>🔋 Banco de baterias e autonomia</h2>
+<div class="grid"><div><label>Tensão nominal de cada bateria (V)</label><input id="batV" type="number" min="0.1" step="any" value="24"></div><div><label>Capacidade de cada bateria (Ah)</label><input id="batAh" type="number" min="0.1" step="any" value="100"></div></div>
+<div class="grid"><div><label>Baterias em série</label><input id="batSerie" type="number" min="1" step="1" value="1"></div><div><label>Strings em paralelo</label><input id="batParalelo" type="number" min="1" step="1" value="1"></div></div>
+<div class="grid"><div><label>Profundidade de descarga (%)</label><input id="batDod" type="number" min="1" max="100" value="80"></div><div><label>Eficiência do inversor (%)</label><input id="batEff" type="number" min="1" max="100" value="90"></div></div>
+<div class="grid"><div><label>Consumo médio CA (W)</label><input id="batLoad" type="number" min="0.1" step="any" value="500"></div><div><label>Limite contínuo do BMS (A) — opcional</label><input id="batBms" type="number" min="0" step="any" placeholder="Ex.: 100"></div></div>
+<div class="grid"><div><label>Limite de carga do BMS (A) — opcional</label><input id="batBmsCarga" type="number" min="0" step="any" placeholder="Ficha da bateria"></div><div><label>Corrente máxima de descarga do inversor (A) — opcional</label><input id="batInvA" type="number" min="0" step="any" placeholder="Manual do inversor"></div></div>
+<div class="grid"><div><label>Corrente máxima de carga do inversor (A) — opcional</label><input id="batInvCarga" type="number" min="0" step="any" placeholder="Manual do inversor"></div></div>
+<button class="action" onclick="bateria()">CALCULAR E VERIFICAR BANCO</button><div id="batResult"></div>
+<p class="small">A autonomia real depende de temperatura, envelhecimento, curva de descarga, limites do BMS, tensão de corte, picos de partida e eficiência em diferentes cargas. Confirme compatibilidade de tensão e corrente com o inversor e fabricante.</p></div></section>
+
+<section id="cargas"><div class="card"><h2>🏠 Quadro de cargas</h2>
+<div class="grid"><div><label>Nome da carga</label><input id="cargaNome" placeholder="Ex.: Chuveiro"></div><div><label>Potência unitária (W)</label><input id="cargaPot" type="number" min="0.1" step="any"></div></div>
+<div class="grid"><div><label>Quantidade</label><input id="cargaQtd" type="number" min="1" step="1" value="1"></div><div><label>Tensão (V)</label><select id="cargaTens"><option>127</option><option>220</option><option>380</option></select></div></div>
+<button class="action" onclick="adicionarCarga()">ADICIONAR CARGA</button><div id="listaCargas"></div><div id="cargaTotal" class="total">0 W</div>
+<button class="action secondary" onclick="salvarCargas()">💾 SALVAR QUADRO</button><div id="cargasSalvas"></div></div></section>
+
+<section id="orcamento"><div class="card"><h2>🧾 Orçamento</h2>
+<div class="grid"><div><label>Cliente</label><input id="cliente"></div><div><label>Telefone</label><input id="telefone"></div></div>
+<label>Descrição do item/serviço</label><input id="servico">
+<div class="grid"><div><label>Quantidade</label><input id="quantidade" type="number" min="0.001" step="any" value="1"></div><div><label>Valor unitário (R$)</label><input id="valor" type="number" min="0" step="0.01"></div></div>
+<button class="action" onclick="adicionarItem()">ADICIONAR ITEM</button><div id="itens"></div><div class="total">Total: R$ <span id="total">0,00</span></div>
+<button class="action" onclick="salvarOrcamento()">💾 SALVAR ORÇAMENTO</button><button class="action secondary" onclick="compartilhar()">📲 COMPARTILHAR</button>
+<button class="action secondary" onclick="window.print()">🖨️ IMPRIMIR / SALVAR PDF</button></div>
+<div class="card"><h2>📋 Orçamentos salvos</h2><div id="salvos"></div></div></section>
+
+
+<section id="protecao">
+<div class="card">
+<h2>🛡️ Proteções elétricas — análise preliminar</h2>
+<div class="warning"><b>Atenção:</b> os resultados são auxiliares e não substituem projeto, consulta às normas ABNT vigentes, coordenação das proteções, cálculo de curto-circuito, inspeção ou profissional habilitado. Não escolha ou instale dispositivos apenas com base nesta tela.</div>
+<h3>1. Corrente de projeto e coordenação básica</h3>
+<div class="grid">
+<div><label>Potência ativa da carga (W)</label><input id="protW" type="number" min="0.1" step="any" placeholder="Ex.: 6800"></div>
+<div><label>Tensão (V)</label><input id="protV" type="number" min="0.1" step="any" value="127"></div>
+</div>
+<div class="grid">
+<div><label>Tipo de circuito</label><select id="protTipo"><option value="mono">Monofásico / fase-neutro</option><option value="bi">Bifásico / fase-fase</option><option value="tri">Trifásico equilibrado</option><option value="cc">Corrente contínua (CC)</option></select></div>
+<div><label>Fator de potência</label><input id="protFP" type="number" min="0.01" max="1" step="0.01" value="1"></div>
+</div>
+<div class="grid">
+<div><label>Rendimento (0 a 1)</label><input id="protEta" type="number" min="0.01" max="1" step="0.01" value="1"></div>
+<div><label>Corrente nominal do disjuntor (A)</label><select id="protIn"><option>6</option><option>10</option><option>13</option><option>16</option><option>20</option><option>25</option><option>32</option><option>40</option><option>50</option><option>63</option><option>80</option><option>100</option><option>125</option><option>160</option><option>200</option><option>250</option><option>315</option><option>400</option></select></div>
+</div>
+<div class="grid">
+<div><label>Capacidade corrigida do cabo Iz (A)</label><input id="protIz" type="number" min="0.1" step="any" placeholder="Obtida no dimensionamento"></div>
+<div><label>Capacidade de interrupção do disjuntor Icn/Icu (kA)</label><input id="protIcn" type="number" min="0.1" step="any" placeholder="Ex.: 6"></div>
+</div>
+<div class="grid">
+<div><label>Corrente de curto-circuito presumida no ponto (kA)</label><input id="protIcc" type="number" min="0" step="any" placeholder="Valor calculado ou medido"></div>
+<div><label>Curva do disjuntor (informativa)</label><select id="protCurva"><option>B</option><option selected>C</option><option>D</option><option>Outro / não informado</option></select></div>
+</div>
+<button class="action" onclick="calcularProtecao()">VERIFICAR CORRENTE E DISJUNTOR</button>
+<div id="protResult"></div>
+<p class="small">A relação básica Ib ≤ In ≤ Iz é apenas uma das verificações. Também é necessário avaliar a corrente convencional de atuação, energia passante, seção e suportabilidade térmica do condutor, impedância do percurso, tempo de desligamento e capacidade de interrupção.</p>
+</div>
+
+<div class="card">
+<h3>2. DR — dispositivo diferencial-residual</h3>
+<div class="grid">
+<div><label>Aplicação / circuito</label><select id="drAplicacao"><option>Tomadas de uso geral</option><option>Áreas molhadas / externas</option><option>Chuveiro ou equipamento fixo</option><option>Alimentador / proteção geral</option><option>Outra aplicação</option></select></div>
+<div><label>Sensibilidade diferencial (IΔn)</label><select id="drSens"><option value="0.03">30 mA</option><option value="0.1">100 mA</option><option value="0.3">300 mA</option></select></div>
+</div>
+<div class="grid">
+<div><label>Tipo de DR</label><select id="drTipo"><option>AC</option><option selected>A</option><option>F</option><option>B</option></select></div>
+<div><label>Corrente nominal In (A)</label><select id="drIn"><option>25</option><option>40</option><option>63</option><option>80</option><option>100</option><option>125</option></select></div>
+</div>
+<button class="action secondary" onclick="analisarDR()">ANALISAR DADOS DO DR</button>
+<div id="drResult"></div>
+<p class="small">O DR não substitui o disjuntor contra sobrecorrentes, salvo quando o equipamento for especificamente um dispositivo combinado (RCBO). A seleção do tipo AC/A/F/B depende das correntes residuais possíveis e dos equipamentos alimentados. A sensibilidade de 30 mA é usada para proteção adicional em situações previstas pelas normas; confirme a obrigatoriedade para cada circuito e a coordenação com o esquema de aterramento.</p>
+</div>
+
+<div class="card">
+<h3>3. DPS — dispositivo de proteção contra surtos</h3>
+<div class="grid">
+<div><label>Tipo / classe</label><select id="dpsTipo"><option>Tipo 1</option><option selected>Tipo 2</option><option>Tipo 3</option><option>Tipo 1+2</option></select></div>
+<div><label>Rede / sistema</label><select id="dpsRede"><option>127/220 V CA</option><option>220/380 V CA</option><option>CC fotovoltaico</option><option>CC bateria</option></select></div>
+</div>
+<div class="grid">
+<div><label>Uc — tensão máxima contínua (V)</label><input id="dpsUc" type="number" min="0.1" step="any" placeholder="Conforme rede e esquema"></div>
+<div><label>Up — nível de proteção (kV)</label><input id="dpsUp" type="number" min="0.01" step="any" placeholder="Ficha técnica"></div>
+</div>
+<div class="grid">
+<div><label>In — corrente nominal de descarga (kA)</label><input id="dpsIn" type="number" min="0.01" step="any" placeholder="Ficha técnica"></div>
+<div><label>Imax ou Iimp (kA), conforme tipo</label><input id="dpsImax" type="number" min="0.01" step="any" placeholder="Ficha técnica"></div>
+</div>
+<label>Esquema de aterramento (se conhecido)</label>
+<select id="dpsEsquema"><option>Não informado</option><option>TT</option><option>TN-S</option><option>TN-C</option><option>TN-C-S</option><option>IT</option></select>
+<button class="action secondary" onclick="analisarDPS()">CONFERIR DADOS DO DPS</button>
+<div id="dpsResult"></div>
+<p class="small">Não existe um único DPS adequado para toda instalação. Verifique tensão Uc, Up em relação à suportabilidade dos equipamentos, tipo/classe, corrente de descarga, configuração de polos, esquema TT/TN/IT, proteção de retaguarda, distância dos condutores e instruções do fabricante. Em sistemas fotovoltaicos e baterias, use DPS especificamente classificado para CC e para a tensão/corrente do circuito.</p>
+</div>
+
+<div class="card">
+<h3>4. Condutor de proteção (PE) — estimativa por regra simplificada</h3>
+<div class="grid">
+<div><label>Seção do condutor de fase (mm²)</label><select id="peFase"><option>1.5</option><option>2.5</option><option>4</option><option>6</option><option>10</option><option>16</option><option>25</option><option>35</option><option>50</option><option>70</option><option>95</option><option>120</option><option>150</option><option>185</option><option>240</option></select></div>
+<div><label>Material</label><select id="peMaterial"><option>Cobre</option><option>Alumínio</option></select></div>
+</div>
+<label>Condição de instalação</label>
+<select id="peCondicao"><option value="junto">PE no mesmo percurso dos condutores do circuito</option><option value="separado">PE instalado separadamente / condição especial</option></select>
+<button class="action secondary" onclick="calcularPE()">ESTIMAR SEÇÃO DO PE</button>
+<div id="peResult"></div>
+<p class="small">Estimativa pela regra simplificada de seção, válida somente quando atendidas as condições de aplicação previstas na norma e com condutores do mesmo material. Instalação separada, proteção mecânica, esforços térmicos de curto-circuito e condições especiais exigem verificação específica. Não use esta estimativa como dimensionamento definitivo.</p>
+</div>
+
+<div class="card">
+<h3>5. Aterramento e equipotencialização — checklist</h3>
+<div class="check"><input type="checkbox" id="at1"><label for="at1">Esquema de aterramento (TT/TN/IT) identificado</label></div>
+<div class="check"><input type="checkbox" id="at2"><label for="at2">Condutor PE contínuo e identificado corretamente</label></div>
+<div class="check"><input type="checkbox" id="at3"><label for="at3">Massas metálicas ligadas ao PE conforme projeto</label></div>
+<div class="check"><input type="checkbox" id="at4"><label for="at4">Equipotencialização principal verificada</label></div>
+<div class="check"><input type="checkbox" id="at5"><label for="at5">Conexões, barramentos e eletrodos inspecionados</label></div>
+<div class="check"><input type="checkbox" id="at6"><label for="at6">Continuidade do PE medida e registrada</label></div>
+<div class="check"><input type="checkbox" id="at7"><label for="at7">Resistência/impedância do aterramento medida quando aplicável</label></div>
+<div class="check"><input type="checkbox" id="at8"><label for="at8">DR e desligamento automático verificados por ensaio</label></div>
+<button class="action secondary" onclick="salvarChecklist()">SALVAR CHECKLIST NESTE APARELHO</button>
+<div id="atResult"></div>
+<div class="warning">Não adote um valor universal de resistência de aterramento como garantia de segurança. A conformidade depende do esquema de aterramento, dos dispositivos de proteção, das condições de desligamento automático, da equipotencialização e dos ensaios aplicáveis. O checklist não certifica a instalação.</div>
+</div>
+</section>
+
+<section id="historico"><div class="card"><h2>🕘 Histórico de cálculos</h2><p class="small">Registro local dos resultados calculados neste aparelho.</p><button class="action secondary" onclick="limparHistorico()">LIMPAR HISTÓRICO</button><div id="historicoLista"></div></div></section>
+<section id="relatorios"><div class="card">
+<h2>📄 Relatórios e memorial técnico</h2>
+<p class="small">Monte uma capa de relatório, reúna os registros locais e imprima ou salve em PDF pelo navegador.</p>
+<div class="grid"><div><label>Cliente / contratante</label><input id="relCliente" placeholder="Nome do cliente"></div><div><label>Projeto / instalação</label><input id="relProjeto" placeholder="Ex.: Instalação residencial"></div></div>
+<div class="grid"><div><label>Local da instalação</label><input id="relLocal" placeholder="Cidade / endereço (opcional)"></div><div><label>Responsável técnico</label><input id="relResponsavel" placeholder="Nome e registro profissional, se aplicável"></div></div>
+<label>Objetivo e observações</label><textarea id="relObs" rows="4" placeholder="Descreva escopo, premissas, equipamentos e observações."></textarea>
+<button class="action" onclick="gerarRelatorio()">GERAR PRÉVIA DO RELATÓRIO</button>
+<button class="action secondary" onclick="imprimirRelatorio()">🖨️ IMPRIMIR / SALVAR COMO PDF</button><div id="relPreview"></div>
+<p class="small">O relatório organiza os dados registrados no aplicativo; não certifica conformidade nem substitui memorial assinado.</p>
+</div></section>
+<section id="backup"><div class="card">
+<h2>💾 Backup e restauração</h2><p>Exporte os dados locais para um arquivo JSON e guarde uma cópia em outro dispositivo.</p>
+<button class="action" onclick="exportarBackup()">⬇️ EXPORTAR BACKUP COMPLETO</button>
+<label>Selecionar arquivo de backup (.json)</label><input id="backupArquivo" type="file" accept=".json,application/json">
+<button class="action secondary" onclick="importarBackup()">RESTAURAR BACKUP</button><div id="backupResult"></div>
+<div class="warning"><b>Atenção:</b> a restauração substitui os dados locais correspondentes. Faça um backup antes. O arquivo pode conter dados de clientes e orçamentos; proteja-o.</div>
+</div></section>
+
+<section id="levantamento"><div class="card">
+<h2>📋 Levantamento técnico em campo</h2>
+<p class="small">Cadastre o cliente, a alimentação e os ambientes. A estimativa de cabos usa as quantidades e distâncias informadas; não substitui o projeto executivo nem a verificação normativa.</p>
+<div class="grid"><div><label>Cliente / obra</label><input id="lvCliente" placeholder="Nome do cliente"></div><div><label>Telefone / contato</label><input id="lvTelefone" placeholder="(00) 00000-0000"></div></div>
+<div class="grid"><div><label>Endereço / local</label><input id="lvLocal" placeholder="Endereço da instalação"></div><div><label>Responsável pelo levantamento</label><input id="lvResponsavel" placeholder="Nome do profissional"></div></div>
+<div class="grid"><div><label>Tipo de fornecimento</label><select id="lvFases"><option value="monofasico">Monofásico</option><option value="bifasico">Bifásico</option><option value="trifasico">Trifásico</option><option value="cc">Sistema em corrente contínua</option></select></div><div><label>Tensão disponível</label><select id="lvTensao"><option>127 V</option><option>220 V</option><option>127/220 V</option><option>220/380 V</option><option>380/660 V</option><option>Outra / confirmar</option></select></div></div>
+<div class="grid"><div><label>Distância do QDC até o ambiente (m) — percurso de ida</label><input id="lvDist" type="number" min="0" step="0.1" value="5"></div><div><label>Reserva técnica para estimativa (%)</label><input id="lvReserva" type="number" min="0" max="50" step="1" value="10"></div></div>
+<div class="warning"><b>Como medir:</b> informe o comprimento real do caminho dos eletrodutos, acompanhando curvas e desvios, do QDC até o ponto/ambiente. Se houver ramificações ou circuitos com caminhos diferentes, cadastre ambientes separados ou use a distância média mais representativa. A reserva não substitui medição.</div>
+<h3 style="color:var(--accent);margin-top:18px">Padrão de cabos para estimativa</h3>
+<div class="grid"><div><label>Seção preliminar — tomadas (mm²)</label><select id="lvBitTom"><option>1.5</option><option selected>2.5</option><option>4</option><option>6</option><option>10</option><option>16</option></select></div><div><label>Seção preliminar — iluminação (mm²)</label><select id="lvBitLuz"><option selected>1.5</option><option>2.5</option><option>4</option><option>6</option></select></div></div>
+<div class="grid"><div><label>Seção preliminar — retornos (mm²)</label><select id="lvBitRet"><option selected>1.5</option><option>2.5</option><option>4</option><option>6</option></select></div><div><label>Material</label><select id="lvMaterial"><option value="Cobre">Cobre</option><option value="Alumínio">Alumínio (confirmar aplicação)</option></select></div></div>
+<div class="warning">As seções acima são apenas parâmetros de quantificação escolhidos pelo usuário. A calculadora não declara que são adequadas. A seção final depende de carga, método de instalação, agrupamento, temperatura, queda de tensão, curto-circuito, proteção e demais critérios da NBR 5410 e normas específicas.</div>
+<hr style="border-color:#383838;margin:18px 0">
+<h3 style="color:var(--accent)">Adicionar ambiente / cômodo</h3>
+<div class="grid"><div><label>Nome do ambiente</label><input id="lvAmbiente" placeholder="Ex.: Sala, cozinha, quarto"></div><div><label>Distância QDC → ambiente (m), ida</label><input id="lvAmbDist" type="number" min="0" step="0.1" value="5"></div></div>
+<div class="grid3"><div><label>Tomadas 10 A</label><input id="lvT10" type="number" min="0" step="1" value="0"></div><div><label>Tomadas 20 A</label><input id="lvT20" type="number" min="0" step="1" value="0"></div><div><label>Tomadas duplas (conjuntos)</label><input id="lvTDupla" type="number" min="0" step="1" value="0"></div></div>
+<div class="grid3"><div><label>Pontos de iluminação</label><input id="lvLuz" type="number" min="0" step="1" value="0"></div><div><label>Luminárias / lâmpadas</label><input id="lvLamp" type="number" min="0" step="1" value="0"></div><div><label>Interruptores simples</label><input id="lvSimp" type="number" min="0" step="1" value="0"></div></div>
+<div class="grid3"><div><label>Interruptores paralelos</label><input id="lvPar" type="number" min="0" step="1" value="0"></div><div><label>Interruptores intermediários</label><input id="lvInter" type="number" min="0" step="1" value="0"></div><div><label>Interruptores duplos/triplos</label><input id="lvDuplo" type="number" min="0" step="1" value="0"></div></div>
+<label>Observações / circuitos especiais</label><textarea id="lvObs" rows="2" placeholder="Ex.: forno 20 A, chuveiro, ar-condicionado, motor; indicar circuito dedicado e potência a levantar."></textarea>
+<button class="action" onclick="lvAdicionarAmbiente()">ADICIONAR AMBIENTE</button>
+<div id="lvListaAmbientes"></div>
+<div class="grid"><button class="action secondary" onclick="lvSalvar()">SALVAR LEVANTAMENTO</button><button class="action" onclick="lvCalcularCabos()">CALCULAR ESTIMATIVA DE CABOS</button></div>
+<div id="lvResultado"></div>
+<button class="action secondary" onclick="lvCompartilharResumo()">COPIAR / COMPARTILHAR RESUMO</button>
+</div></section>
+
+</main>
+<footer><b>Calc-Elétrica 5.0</b><br>Calculadora projetada por Mateus dos Santos Dutra<br><span class="small">Infor-TI • Ferramenta de apoio técnico • Uso orientativo</span></footer>
+
+
+<section id="avancado">
+<div class="card">
+<h2>🧰 Ferramentas avançadas</h2>
+<p class="small">Cálculos auxiliares para conferência. Informe valores coerentes e confirme as condições reais do circuito.</p>
+<h3>1. Triângulo de potência</h3>
+<div class="grid">
+<div><label>Potência ativa P (W)</label><input id="advP" type="number" min="0.001" step="any" placeholder="Ex.: 1500"></div>
+<div><label>Fator de potência (0 a 1)</label><input id="advFP" type="number" min="0.01" max="1" step="any" value="0.92"></div>
+</div>
+<button class="action" onclick="calcularTriangulo()">CALCULAR POTÊNCIAS</button>
+<div id="advPotResult" aria-live="polite"></div>
+<p class="field-help">Calcula potência aparente S (VA), potência reativa Q (var) e ângulo φ, considerando fator de potência informado.</p>
+</div>
+<div class="card">
+<h3>2. Conversor de unidades elétricas</h3>
+<div class="grid">
+<div><label>Tipo de unidade</label><select id="convTipo" onchange="atualizarConversor()"><option value="potencia">Potência: W ↔ kW</option><option value="corrente">Corrente: A ↔ mA</option><option value="tensao">Tensão: V ↔ kV</option><option value="resistencia">Resistência: Ω ↔ kΩ</option><option value="energia">Energia: Wh ↔ kWh</option></select></div>
+<div><label>Valor</label><input id="convValor" type="number" step="any" placeholder="Digite um valor" oninput="atualizarConversor()"></div>
+</div>
+<div id="convResult" class="result" aria-live="polite">Informe um valor para converter.</div>
+</div>
+<div class="card">
+<h3>3. Estimativa de corrente da carga</h3>
+<div class="grid">
+<div><label>Potência ativa (W)</label><input id="advCorrP" type="number" min="0.001" step="any" placeholder="Ex.: 3000"></div>
+<div><label>Tensão (V)</label><input id="advCorrV" type="number" min="0.001" step="any" placeholder="Ex.: 220"></div>
+</div>
+<div class="grid">
+<div><label>Tipo de circuito</label><select id="advCorrTipo"><option value="mono">Monofásico / CC</option><option value="tri">Trifásico equilibrado</option></select></div>
+<div><label>Fator de potência (0 a 1)</label><input id="advCorrFP" type="number" min="0.01" max="1" step="any" value="1"></div>
+</div>
+<label>Rendimento (0 a 1)</label><input id="advCorrEta" type="number" min="0.01" max="1" step="any" value="1">
+<button class="action" onclick="calcularCorrenteAvancada()">CALCULAR CORRENTE ESTIMADA</button>
+<div id="advCorrResult" aria-live="polite"></div>
+<p class="small">Para trifásico equilibrado, informe tensão entre fases e corrente de linha. Em CA, a estimativa considera FP e rendimento; em CC, o campo FP deve permanecer em 1. Não substitui medição nem dimensionamento do circuito.</p>
+</div>
+</section>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const num=id=>{const el=$(id); if(!el || el.value.trim()==='') return NaN; return Number(String(el.value).replace(',','.'));};
+const fmt=(v,d=2)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(id,html,cls='result'){$(id).innerHTML='<div class="'+cls+'">'+html+'</div>';}
+function validPositive(values){return values.every(v=>Number.isFinite(v)&&v>0);}
+
+function alternarTema(){
+ document.body.classList.toggle('light-mode');
+ const claro=document.body.classList.contains('light-mode');
+ try{localStorage.setItem('calcTema',claro?'claro':'escuro');}catch(e){}
+}
+function alternarFonte(){
+ document.body.classList.toggle('large-text');
+ const grande=document.body.classList.contains('large-text');
+ try{localStorage.setItem('calcFonteGrande',grande?'1':'0');}catch(e){}
+}
+function carregarPreferencias(){
+ try{
+  if(localStorage.getItem('calcTema')==='claro')document.body.classList.add('light-mode');
+  if(localStorage.getItem('calcFonteGrande')==='1')document.body.classList.add('large-text');
+ }catch(e){}
+}
+function atualizarStatusArmazenamento(){
+ const el=$('statusArmazenamento');if(!el)return;
+ try{
+  const bytes= new Blob(Object.keys(localStorage).map(k=>k+localStorage.getItem(k))).size;
+  el.textContent='Armazenamento local disponível • '+Object.keys(localStorage).length+' registro(s) de dados/preferências • aproximadamente '+fmt(bytes/1024,1)+' KB utilizados. Os dados permanecem neste navegador/aparelho.';
+ }catch(e){el.textContent='Aviso: não foi possível consultar o armazenamento local deste navegador.';}
+}
+function calcularTriangulo(){
+ const p=num('advP'),fp=num('advFP');
+ if(!validPositive([p,fp])||fp>1){show('advPotResult','Informe potência positiva e fator de potência entre 0 e 1.','error');return;}
+ const s=p/fp,q=Math.sqrt(Math.max(0,s*s-p*p)),ang=Math.acos(fp)*180/Math.PI;
+ show('advPotResult','Potência ativa P: <b>'+fmt(p)+' W</b><br>Potência aparente S: <b>'+fmt(s)+' VA</b><br>Potência reativa Q: <b>'+fmt(q)+' var</b><br>Ângulo φ: <b>'+fmt(ang)+'°</b>');
+ addHistory('Triângulo de potência','P='+fmt(p)+' W; FP='+fmt(fp)+'; S='+fmt(s)+' VA; Q='+fmt(q)+' var');
+}
+function atualizarConversor(){
+ const tipo=$('convTipo').value,v=num('convValor'),cfg={
+  potencia:{nome:'Potência',un1:'W',un2:'kW',f:1000},
+  corrente:{nome:'Corrente',un1:'A',un2:'mA',f:1000},
+  tensao:{nome:'Tensão',un1:'V',un2:'kV',f:1000},
+  resistencia:{nome:'Resistência',un1:'Ω',un2:'kΩ',f:1000},
+  energia:{nome:'Energia',un1:'Wh',un2:'kWh',f:1000}
+ }[tipo];
+ if(!Number.isFinite(v)){$('convResult').textContent='Informe um valor numérico para converter.';return;}
+ $('convResult').innerHTML=esc(cfg.nome)+': <b>'+fmt(v)+' '+cfg.un1+'</b> = <b>'+fmt(v/cfg.f)+' '+cfg.un2+'</b>';
+}
+function calcularCorrenteAvancada(){
+ const p=num('advCorrP'),v=num('advCorrV'),fp=num('advCorrFP'),eta=num('advCorrEta'),tipo=$('advCorrTipo').value;
+ if(!validPositive([p,v,fp,eta])||fp>1||eta>1){show('advCorrResult','Confira os valores: potência, tensão, FP e rendimento devem ser positivos; FP e rendimento não podem exceder 1.','error');return;}
+ const i=tipo==='tri'?p/(Math.sqrt(3)*v*fp*eta):p/(v*fp*eta);
+ show('advCorrResult','Corrente estimada: <b>'+fmt(i)+' A</b><br>Potência ativa informada: '+fmt(p)+' W<br>Tensão informada: '+fmt(v)+' V');
+ addHistory('Corrente estimada','P='+fmt(p)+' W; V='+fmt(v)+' V; I='+fmt(i)+' A; '+(tipo==='tri'?'trifásico':'monofásico/CC'));
+}
+function aba(id,b){document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');window.scrollTo(0,0);}
+function abaId(id){aba(id);const b=[...document.querySelectorAll('nav button')].find(x=>x.getAttribute('onclick')?.includes("'"+id+"'"));if(b)b.classList.add('active');}
+function addHistory(tipo,resumo){try{let h=JSON.parse(localStorage.getItem('calcHistorico')||'[]');h.unshift({tipo,resumo,data:new Date().toLocaleString('pt-BR')});localStorage.setItem('calcHistorico',JSON.stringify(h.slice(0,100)));renderHistorico();atualizarStatusArmazenamento();}catch(e){console.warn('Não foi possível salvar histórico',e);alert('O cálculo foi realizado, mas não foi possível salvar no histórico. Exporte um backup e verifique o espaço disponível.');}}
+function renderHistorico(){let h=[];try{h=JSON.parse(localStorage.getItem('calcHistorico')||'[]');}catch(e){}$('historicoLista').innerHTML=h.length?h.map(x=>'<div class="item"><b>'+esc(x.tipo)+'</b><br>'+esc(x.resumo)+'<br><span class="small">'+esc(x.data)+'</span></div>').join(''):'<p class="small">Nenhum cálculo registrado.</p>';}
+function limparHistorico(){if(confirm('Apagar o histórico de cálculos?')){localStorage.removeItem('calcHistorico');renderHistorico();}}
+function ohm(){
+ const vals=['ohmV','ohmI','ohmR'].map(num),present=vals.filter(Number.isFinite).length;
+ if(present!==2||vals.some(v=>Number.isFinite(v)&&v<0)){show('ohmResult','Informe exatamente dois valores não negativos.','error');return;}
+ const [V,I,R]=vals;let msg='';
+ if(!Number.isFinite(R)){if(I===0){show('ohmResult','A corrente não pode ser zero para calcular resistência.','error');return;}msg='Resistência: <b>'+fmt(V/I)+' Ω</b>';}
+ else if(!Number.isFinite(I)){if(R===0){show('ohmResult','A resistência não pode ser zero para calcular corrente.','error');return;}msg='Corrente: <b>'+fmt(V/R)+' A</b>';}
+ else msg='Tensão: <b>'+fmt(I*R)+' V</b>';
+ show('ohmResult',msg);addHistory('Lei de Ohm',msg.replace(/<[^>]*>/g,''));
+}
+function potencia(){
+ const V=num('potV'),I=num('potI'),FP=num('potFP'),tipo=$('potTipo').value;
+ if(!validPositive([V,I])||!Number.isFinite(FP)||FP<=0||FP>1){show('potResult','Informe tensão e corrente positivas e fator de potência entre 0 e 1.','error');return;}
+ const S=tipo==='tri'?Math.sqrt(3)*V*I:V*I,P=S*FP,Q=Math.sqrt(Math.max(0,S*S-P*P));
+ const msg='Potência aparente: <b>'+fmt(S)+' VA</b><br>Potência ativa: <b>'+fmt(P)+' W ('+fmt(P/1000)+' kW)</b><br>Potência reativa estimada: <b>'+fmt(Q)+' var</b><br>Corrente informada: <b>'+fmt(I)+' A</b>';
+ show('potResult',msg);addHistory('Potência elétrica','P='+fmt(P)+' W; S='+fmt(S)+' VA');
+}
+function dimensionar(){
+ const W=num('cargaW'),V=num('cargaV'),D=num('dist'),max=num('quedaMax'),FP=num('caboFP'),eta=num('caboEta'),ca=num('fatorTemp'),cg=num('fatorGrupo'),ci=num('fatorOutros'),Izref=num('izTabela'),sec=num('secao'),temp=num('temperatura'),fpq=num('fpQueda'),X=num('reatancia');
+ const tipo=$('circuitoTipo').value,material=$('material').value,metodo=$('metodo').value,isol=$('isolacao').value,carregados=num('carregados');
+ if(!validPositive([W,V,eta,max,ca,cg,ci,sec])||!Number.isFinite(D)||D<0||FP<=0||FP>1||fpq<0||fpq>1||!Number.isFinite(temp)||!Number.isFinite(X)||X<0){show('caboResult','Confira os dados: potência, tensão, rendimento, fatores, seção, distância, FP e reatância.','error');return;}
+ if(tipo!=='cc'&&(!Number.isFinite(FP)||FP<=0||FP>1)){show('caboResult','O fator de potência deve estar entre 0 e 1.','error');return;}
+ let I;
+ if(tipo==='tri') I=W/(Math.sqrt(3)*V*FP*eta);
+ else if(tipo==='cc') I=W/(V*eta);
+ else I=W/(V*FP*eta);
+ const fatores=ca*cg*ci;
+ const Iz=fatores*(Number.isFinite(Izref)&&Izref>0?Izref:NaN);
+ const lista=[6,10,13,16,20,25,32,40,50,63,80,100,125,160,200,250,315,400];
+ const disjEscolhido=$('disjuntor').value;
+ let In=disjEscolhido==='auto'?(lista.find(x=>x>=I)||null):Number(disjEscolhido);
+ let verificacao='';
+ if(Number.isFinite(Iz)){
+   const ok=I<=In&&In<=Iz;
+   verificacao='<br>Iz de referência informado: <b>'+fmt(Izref)+' A</b><br>Fator combinado (Ca × Cg × Ci): <b>'+fmt(fatores,3)+'</b><br>Iz corrigida calculada: <b>'+fmt(Iz)+' A</b><br>Verificação Ib ≤ In ≤ Iz: <b style="color:'+(ok?'#55c878':'#ff7777')+'">'+(ok?'ATENDE à relação básica':'NÃO ATENDE')+'</b>';
+ }else{
+   verificacao='<br><b>Capacidade de condução não verificada:</b> informe Iz da tabela normativa aplicável para o método '+metodo+'.';
+ }
+ const rho20=material==='aluminio'?0.0282:0.0175,alpha=material==='aluminio'?0.00403:0.00393;
+ const Rkm=(rho20*(1+alpha*(temp-20))*1000/sec);
+ const Lkm=D/1000,sen=Math.sqrt(Math.max(0,1-fpq*fpq));
+ let deltaV;
+ if(tipo==='cc') deltaV=2*Lkm*I*Rkm;
+ else if(tipo==='tri') deltaV=Math.sqrt(3)*Lkm*I*(Rkm*fpq+X*sen);
+ else deltaV=2*Lkm*I*(Rkm*fpq+X*sen);
+ const queda=deltaV/V*100;
+ const quedaOk=queda<=max;
+ let msg='Corrente de projeto (Ib): <b>'+fmt(I)+' A</b><br>Seção selecionada para verificação: <b>'+fmt(sec,1)+' mm² — '+(material==='cobre'?'cobre':'alumínio')+'</b><br>Método de referência selecionado: <b>'+metodo+'</b><br>Isolação informada: <b>'+esc(isol)+'</b><br>Condutores carregados: <b>'+carregados+'</b><br>Disjuntor '+(disjEscolhido==='auto'?'comercial sugerido':'selecionado')+': <b>'+(In?In+' A':'acima da faixa disponível')+'</b>'+verificacao+'<br>Queda de tensão estimada: <b>'+fmt(deltaV)+' V ('+fmt(queda)+'%)</b><br>Meta de queda: <b>'+fmt(max)+'%</b> — <b style="color:'+(quedaOk?'#55c878':'#ff7777')+'">'+(quedaOk?'dentro da meta':'acima da meta')+'</b><br>Resistência estimada do condutor: <b>'+fmt(Rkm)+' Ω/km</b>';
+ if(!Number.isFinite(Iz)) msg+='<br><br><span style="color:#ffd166">Resultado parcial: não é possível confirmar a capacidade de condução sem Iz de tabela.</span>';
+ if(In&&Number.isFinite(Iz)&&In>Iz) msg+='<br><span style="color:#ff7777">Atenção: o disjuntor selecionado excede Iz corrigida.</span>';
+ msg+='<br><br><b>Critérios ainda obrigatórios:</b> seção mínima normativa, corrente de curto-circuito e tempo de atuação, proteção contra choque, coordenação completa da proteção (incluindo I2), neutro e PE, harmônicas, agrupamentos reais, temperatura nos terminais, conexões e limites do equipamento.';
+ show('caboResult',msg);
+ addHistory('Dimensionamento de cabos','Ib='+fmt(I)+' A; seção analisada='+sec+' mm²; queda='+fmt(queda)+'%; método='+metodo);
+}
+function solar(){
+ const pw=num('painelW'),q=num('painelQtd'),ns=num('serie'),np=num('paralelo'),h=num('hsp'),rend=num('rend');
+ const vals=[num('vmp'),num('voc'),num('imp'),num('isc')];
+ if(!validPositive([pw,q,ns,np,h,rend])||rend>100||!Number.isInteger(q)||!Number.isInteger(ns)||!Number.isInteger(np)||ns*np!==q){show('solarResult','Confira os dados. A quantidade total deve ser igual a módulos em série × strings em paralelo.','error');return;}
+ const total=pw*q,energia=total*h*rend/100,temDados=vals.every(x=>Number.isFinite(x)&&x>0);
+ let msg='Potência instalada: <b>'+fmt(total,0)+' Wp ('+fmt(total/1000)+' kWp)</b><br>Geração diária estimada: <b>'+fmt(energia,0)+' Wh/dia ('+fmt(energia/1000)+' kWh/dia)</b><br>Arranjo: <b>'+ns+' módulos em série × '+np+' strings em paralelo</b>';
+ if(temDados){
+  const [vmp,voc,imp,isc]=vals,vmps=vmp*ns,vocs=voc*ns,impa=imp*np,isca=isc*np;
+  msg+='<br>Vmp da string em STC: <b>'+fmt(vmps)+' V</b><br>Voc da string em STC: <b>'+fmt(vocs)+' V</b><br>Imp total do arranjo: <b>'+fmt(impa)+' A</b><br>Isc total do arranjo em STC: <b>'+fmt(isca)+' A</b><br>Isc × 1,25 (referência preliminar): <b>'+fmt(isca*1.25)+' A</b>';
+  const tmin=num('pvTmin'),coef=num('pvVocCoef'),maxVoc=num('pvMaxVoc'),mpptMin=num('pvMpptMin'),mpptMax=num('pvMpptMax'),maxI=num('pvMaxI'),maxW=num('pvMaxW');
+  if(Number.isFinite(tmin)&&Number.isFinite(coef)){
+   const vocFrio=vocs*(1+(Math.abs(coef)/100)*(25-tmin));
+   msg+='<br><b>Voc estimada a '+fmt(tmin)+' °C:</b> '+fmt(vocFrio)+' V';
+   if(Number.isFinite(maxVoc)&&maxVoc>0){const ok=vocFrio<=maxVoc;msg+='<br>Limite máximo PV ('+fmt(maxVoc)+' V): <b style="color:'+(ok?'#55c878':'#ff7777')+'">'+(ok?'dentro do limite estimado':'EXCEDE O LIMITE — não conectar')+'</b>';}
+   else msg+='<br><span style="color:#ffd166">Informe a tensão máxima CC PV do inversor para comparar.</span>';
+  }else msg+='<br><span style="color:#ffd166">Voc a frio não calculada: informe temperatura mínima e coeficiente térmico do módulo.</span>';
+  if(Number.isFinite(mpptMin)&&mpptMin>0&&Number.isFinite(mpptMax)&&mpptMax>mpptMin){const ok=vmps>=mpptMin&&vmps<=mpptMax;msg+='<br>Faixa MPPT ('+fmt(mpptMin)+' a '+fmt(mpptMax)+' V): <b style="color:'+(ok?'#55c878':'#ff7777')+'">'+(ok?'Vmp STC dentro da faixa':'Vmp STC fora da faixa')+'</b><br><span class="small">Verifique também a faixa em temperaturas extremas e sob operação real.</span>';}
+  if(Number.isFinite(maxI)&&maxI>0){const ok=impa<=maxI;msg+='<br>Imp comparada ao limite por MPPT ('+fmt(maxI)+' A): <b style="color:'+(ok?'#55c878':'#ff7777')+'">'+(ok?'dentro do limite simples':'acima do limite informado')+'</b>';}
+  if(Number.isFinite(maxW)&&maxW>0){const ok=total<=maxW;msg+='<br>Potência FV comparada ao limite ('+fmt(maxW)+' Wp): <b style="color:'+(ok?'#55c878':'#ff7777')+'">'+(ok?'dentro do limite':'acima do limite informado')+'</b>';}
+ }else msg+='<br><span style="color:#ffd166">Informe Vmp, Voc, Imp e Isc da ficha técnica do módulo.</span>';
+ msg+='<br><br><b>Ainda é necessário verificar:</b> corrente de curto-circuito admissível por MPPT, número de entradas, distribuição de strings, fusíveis quando exigidos, seccionamento e DPS CC, cabos, queda de tensão, conectores, aterramento e sombreamento. Estes comparativos não substituem o manual nem o projeto.';
+ show('solarResult',msg);addHistory('Sistema solar','Potência='+fmt(total,0)+' Wp; arranjo='+ns+'S × '+np+'P');
+}
+function bateria(){
+ const v=num('batV'),ah=num('batAh'),ns=num('batSerie'),np=num('batParalelo'),dod=num('batDod'),eff=num('batEff'),load=num('batLoad'),bms=num('batBms'),invA=num('batInvA'),bmsCarga=num('batBmsCarga'),invCarga=num('batInvCarga');
+ if(!validPositive([v,ah,ns,np,dod,eff,load])||dod>100||eff>100||!Number.isInteger(ns)||!Number.isInteger(np)|| (Number.isFinite(bms)&&bms<0)){show('batResult','Confira os dados. DOD e eficiência devem ser maiores que zero e até 100%.','error');return;}
+ const vbank=v*ns,ahbank=ah*np,nominal=vbank*ahbank,util=nominal*dod/100,energiaCA=util*eff/100,horas=energiaCA/load,corrCC=load/(vbank*(eff/100)),corrBms=Number.isFinite(bms)&&bms>0;
+ let msg='Tensão nominal do banco: <b>'+fmt(vbank)+' V</b><br>Capacidade do banco: <b>'+fmt(ahbank)+' Ah</b><br>Quantidade total de baterias: <b>'+ns*np+'</b><br>Energia nominal: <b>'+fmt(nominal)+' Wh</b><br>Energia utilizável estimada após DOD e eficiência: <b>'+fmt(energiaCA)+' Wh</b><br>Autonomia teórica estimada: <b>'+fmt(horas)+' h</b><br>Corrente CC aproximada na carga: <b>'+fmt(corrCC)+' A</b>';
+ if(corrBms)msg+='<br>Comparação com limite contínuo de descarga do BMS ('+fmt(bms)+' A): <b style="color:'+(corrCC<=bms?'#55c878':'#ff7777')+'">'+(corrCC<=bms?'abaixo do limite':'ACIMA DO LIMITE')+'</b>';
+ if(Number.isFinite(invA)&&invA>0)msg+='<br>Comparação com limite de descarga do inversor ('+fmt(invA)+' A): <b style="color:'+(corrCC<=invA?'#55c878':'#ff7777')+'">'+(corrCC<=invA?'abaixo do limite':'ACIMA DO LIMITE')+'</b>';
+ if(Number.isFinite(bmsCarga)&&bmsCarga>0)msg+='<br>Limite de carga do BMS informado: <b>'+fmt(bmsCarga)+' A</b>';
+ if(Number.isFinite(invCarga)&&invCarga>0)msg+='<br>Limite de carga do inversor informado: <b>'+fmt(invCarga)+' A</b>';
+ if(Number.isFinite(bmsCarga)&&bmsCarga>0&&Number.isFinite(invCarga)&&invCarga>0)msg+='<br>Menor limite de corrente de carga informado: <b>'+fmt(Math.min(bmsCarga,invCarga))+' A</b>';
+ msg+='<br><br>Verifique corrente de pico, limites de carga e descarga, paralelismo autorizado pelo fabricante, fusível/disjuntor, cabos, temperatura, tensão de corte e compatibilidade com o inversor. A corrente de carga efetiva depende também do carregador e do controle do equipamento.';
+ show('batResult',msg);addHistory('Banco de baterias','Banco='+fmt(vbank)+' V / '+fmt(ahbank)+' Ah; autonomia='+fmt(horas)+' h');
+}
+let itens=[],cargas=[];
+
+function calcularProtecao(){
+ const W=num('protW'),V=num('protV'),fp=num('protFP'),eta=num('protEta'),tipo=$('protTipo').value;
+ const In=num('protIn'),Iz=num('protIz'),Icn=num('protIcn'),Icc=num('protIcc');
+ if(!validPositive([W,V,fp,eta])||fp>1||eta>1||!Number.isFinite(In)){show('protResult','Preencha potência, tensão, FP, rendimento e disjuntor com valores válidos.','error');return;}
+ let Ib;
+ if(tipo==='tri') Ib=W/(Math.sqrt(3)*V*fp*eta);
+ else if(tipo==='cc') Ib=W/(V*eta);
+ else Ib=W/(V*fp*eta);
+ const temIz=Number.isFinite(Iz)&&Iz>0, atende=temIz&&Ib<=In&&In<=Iz;
+ let m='Corrente de projeto calculada (Ib): <b>'+fmt(Ib)+' A</b><br>Disjuntor selecionado (In): <b>'+fmt(In)+' A</b>';
+ if(temIz)m+='<br>Capacidade corrigida do cabo (Iz): <b>'+fmt(Iz)+' A</b><br>Relação Ib ≤ In ≤ Iz: <b style="color:'+(atende?'#55c878':'#ff7777')+'">'+(atende?'ATENDE à verificação básica':'NÃO ATENDE')+'</b>';
+ else m+='<br><span style="color:#ffd166">Informe Iz corrigida para verificar Ib ≤ In ≤ Iz.</span>';
+ if(Number.isFinite(Icn)&&Icn>0&&Number.isFinite(Icc)&&Icc>=0){
+  const ok=Icn>=Icc;
+  m+='<br>Capacidade de interrupção informada: <b>'+fmt(Icn)+' kA</b><br>Curto-circuito presumido: <b>'+fmt(Icc)+' kA</b><br>Comparação preliminar Icn/Icu ≥ Icc: <b style="color:'+(ok?'#55c878':'#ff7777')+'">'+(ok?'ATENDE à comparação de valores':'NÃO ATENDE — não utilizar')+'</b>';
+ }else m+='<br><span style="color:#ffd166">Capacidade de interrupção não verificada: informe Icn/Icu do disjuntor e Icc presumida no ponto.</span>';
+ m+='<br>Curva selecionada: <b>'+esc($('protCurva').value)+'</b> (a curva não foi validada automaticamente).';
+ m+='<br><br><b>Falta verificar:</b> corrente convencional de atuação I2, tempo de desligamento, impedância do laço, energia passante I²t, seletividade, coordenação com montante/jusante, temperatura, partida de motores e recomendações do fabricante.';
+ show('protResult',m);addHistory('Proteções — disjuntor','Ib='+fmt(Ib)+' A; In='+fmt(In)+' A'+(temIz?'; Iz='+fmt(Iz)+' A':''));
+}
+function analisarDR(){
+ const sens=num('drSens'),In=num('drIn'),tipo=$('drTipo').value,ap=$('drAplicacao').value;
+ if(!validPositive([sens,In])){show('drResult','Confira os valores do DR.','error');return;}
+ let m='Aplicação informada: <b>'+esc(ap)+'</b><br>Sensibilidade diferencial IΔn: <b>'+fmt(sens*1000,0)+' mA</b><br>Tipo: <b>DR tipo '+tipo+'</b><br>Corrente nominal: <b>'+fmt(In,0)+' A</b><br><br>';
+ if(sens===0.03)m+='<span style="color:#55c878">30 mA: sensibilidade usual para proteção adicional contra choque elétrico em circuitos/situações exigidos.</span>';
+ else m+='<span style="color:#ffd166">100/300 mA: não equivalem à proteção adicional de alta sensibilidade de 30 mA. A aplicação deve ser justificada pelo projeto e norma.</span>';
+ m+='<br><br>Confirme tipo de corrente residual esperado, compatibilidade com cargas eletrônicas/inversores, corrente nominal, número de polos, tensão, corrente de curto-circuito condicional e coordenação com disjuntor. O DR não protege sozinho contra sobrecarga e curto-circuito.';
+ show('drResult',m);addHistory('Análise de DR','Tipo '+tipo+'; IΔn='+fmt(sens*1000,0)+' mA; In='+fmt(In,0)+' A');
+}
+function analisarDPS(){
+ const uc=num('dpsUc'),up=num('dpsUp'),inn=num('dpsIn'),imax=num('dpsImax');
+ const vals=[uc,up,inn,imax],ok=vals.every(x=>Number.isFinite(x)&&x>0);
+ if(!ok){show('dpsResult','Informe Uc, Up, In e Imax/Iimp conforme a ficha técnica do DPS.','error');return;}
+ const tipo=$('dpsTipo').value,rede=$('dpsRede').value,esq=$('dpsEsquema').value;
+ let m='Tipo selecionado: <b>'+esc(tipo)+'</b><br>Rede: <b>'+esc(rede)+'</b><br>Uc: <b>'+fmt(uc)+' V</b><br>Up: <b>'+fmt(up)+' kV</b><br>In: <b>'+fmt(inn)+' kA</b><br>Imax/Iimp: <b>'+fmt(imax)+' kA</b><br>Esquema informado: <b>'+esc(esq)+'</b><br><br>';
+ m+='<span style="color:#ffd166">Dados registrados. A adequação não pode ser confirmada apenas por estes valores.</span><br>Verifique tensão máxima permanente, sobretensões temporárias, nível de proteção, corrente de descarga exigida, configuração de polos, proteção de retaguarda, seção e comprimento dos cabos, coordenação entre estágios e especificação do fabricante.';
+ if(rede.includes('CC'))m+='<br><b>CC:</b> confirme explicitamente que o DPS é próprio para corrente contínua, polaridade, tensão máxima do arranjo/banco e capacidade de interrupção em CC.';
+ show('dpsResult',m);addHistory('Análise de DPS',tipo+'; rede='+rede+'; Uc='+fmt(uc)+' V; Up='+fmt(up)+' kV');
+}
+function calcularPE(){
+ const s=num('peFase'),mat=$('peMaterial').value,cond=$('peCondicao').value;
+ if(!validPositive([s])){show('peResult','Selecione a seção da fase.','error');return;}
+ if(cond==='separado'){
+  show('peResult','<b>Não calculado automaticamente.</b><br>Para PE instalado separadamente, é necessária verificação específica pelas condições de instalação e suportabilidade térmica.','warning');return;
+ }
+ let pe;
+ if(s<=16)pe=s;else if(s<=35)pe=16;else pe=s/2;
+ let m='Pela regra simplificada para condutor de proteção do mesmo material e instalado no mesmo percurso: seção mínima estimada do PE = <b>'+fmt(pe,1)+' mm²</b> ('+mat+').';
+ if(mat==='Alumínio')m+='<br><span style="color:#ffd166">Confirme se o uso de alumínio é permitido para essa função e instalação, inclusive conexões e requisitos normativos. Não aplique automaticamente a regra sem essa confirmação.</span>';
+ m+='<br><br>Verifique também a seção mínima construtiva, proteção mecânica, continuidade, conexões, corrosão e cálculo térmico por curto-circuito quando necessário.';
+ show('peResult',m);addHistory('Estimativa de PE','Fase='+s+' mm²; PE estimado='+pe+' mm²; material='+mat);
+}
+function salvarChecklist(){
+ const ids=['at1','at2','at3','at4','at5','at6','at7','at8'];
+ const labels=['Esquema identificado','PE contínuo e identificado','Massas ligadas ao PE','Equipotencialização principal','Conexões/barramentos/eletrodos inspecionados','Continuidade do PE medida','Aterramento medido quando aplicável','DR e desligamento automático ensaiados'];
+ const feitos=ids.filter(id=>$(id).checked).length;
+ const dados=ids.map((id,i)=>({id,feito:$(id).checked,label:labels[i]}));
+ try{localStorage.setItem('checkAterramento',JSON.stringify(dados));}catch(e){}
+ show('atResult','Checklist salvo localmente: <b>'+feitos+' de '+ids.length+'</b> itens marcados. Isso não representa aprovação ou certificação da instalação.');
+ addHistory('Checklist de aterramento',feitos+' de '+ids.length+' itens marcados');
+}
+function carregarChecklist(){
+ try{const d=JSON.parse(localStorage.getItem('checkAterramento')||'[]');d.forEach(x=>{if($(x.id))$(x.id).checked=!!x.feito;});}catch(e){}
+}
+
+function adicionarCarga(){const n=$('cargaNome').value.trim(),p=num('cargaPot'),q=num('cargaQtd'),v=num('cargaTens');if(!n||!validPositive([p,q])||!Number.isInteger(q)){alert('Informe nome, potência e quantidade inteira positiva.');return;}cargas.push({n,p,q,v});$('cargaNome').value='';$('cargaPot').value='';$('cargaQtd').value=1;renderCargas();}
+function renderCargas(){let total=0,h='';cargas.forEach((c,i)=>{const s=c.p*c.q;total+=s;h+='<div class="item"><button onclick="cargas.splice('+i+',1);renderCargas()">Excluir</button><b>'+esc(c.n)+'</b><br>'+c.q+' × '+fmt(c.p)+' W • '+c.v+' V<br>Subtotal: <b>'+fmt(s)+' W</b></div>';});$('listaCargas').innerHTML=h||'<p class="small">Nenhuma carga adicionada.</p>';$('cargaTotal').innerText=fmt(total)+' W • '+fmt(total/1000)+' kW';}
+function salvarCargas(){if(!cargas.length){alert('Adicione cargas primeiro.');return;}try{localStorage.setItem('quadroCargas',JSON.stringify(cargas));alert('Quadro salvo neste aparelho.');renderCargasSalvas();atualizarStatusArmazenamento();}catch(e){alert('Não foi possível salvar o quadro. Exporte um backup e verifique o espaço disponível.');}}
+function renderCargasSalvas(){let x=[];try{x=JSON.parse(localStorage.getItem('quadroCargas')||'[]');}catch(e){}if(!x.length){$('cargasSalvas').innerHTML='<p class="small">Nenhum quadro salvo.</p>';return;}const t=x.reduce((s,c)=>s+c.p*c.q,0);$('cargasSalvas').innerHTML='<div class="result">Quadro salvo: <b>'+fmt(t)+' W ('+fmt(t/1000)+' kW)</b><br>'+x.length+' tipo(s) de carga.</div>';}
+function moeda(v){return Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function adicionarItem(){const d=$('servico').value.trim(),q=num('quantidade'),v=num('valor');if(!d||!validPositive([q])||!Number.isFinite(v)||v<0){alert('Informe descrição, quantidade positiva e valor não negativo.');return;}itens.push({desc:d,qtd:q,valor:v});$('servico').value='';$('quantidade').value=1;$('valor').value='';atualizarItens();}
+function atualizarItens(){let h='',t=0;itens.forEach((x,i)=>{const s=x.qtd*x.valor;t+=s;h+='<div class="item"><button onclick="itens.splice('+i+',1);atualizarItens()">Excluir</button><b>'+esc(x.desc)+'</b><br>'+fmt(x.qtd)+' × R$ '+moeda(x.valor)+' = <b>R$ '+moeda(s)+'</b></div>';});$('itens').innerHTML=h||'<p class="small">Nenhum item adicionado.</p>';$('total').innerText=moeda(t);}
+function salvarOrcamento(){const cliente=$('cliente').value.trim();if(!cliente||!itens.length){alert('Informe o cliente e adicione pelo menos um item.');return;}let lista=[];try{lista=JSON.parse(localStorage.getItem('orcamentos')||'[]');}catch(e){}lista.push({cliente,telefone:$('telefone').value,itens:[...itens],total:itens.reduce((s,x)=>s+x.qtd*x.valor,0),data:new Date().toLocaleString('pt-BR')});try{localStorage.setItem('orcamentos',JSON.stringify(lista));alert('Orçamento salvo com sucesso!');carregarSalvos();atualizarStatusArmazenamento();}catch(e){alert('Não foi possível salvar o orçamento. Verifique o espaço disponível e exporte um backup.');}}
+function carregarSalvos(){let l=[];try{l=JSON.parse(localStorage.getItem('orcamentos')||'[]');}catch(e){}$('salvos').innerHTML=l.map((o,i)=>'<div class="item"><button onclick="excluirOrcamento('+i+')">Excluir</button><b>'+esc(o.cliente)+'</b><br>'+esc(o.data)+'<br>Total: <b>R$ '+moeda(o.total)+'</b></div>').join('')||'<p class="small">Nenhum orçamento salvo.</p>';}
+function excluirOrcamento(i){let l=JSON.parse(localStorage.getItem('orcamentos')||'[]');if(!confirm('Excluir este orçamento?'))return;l.splice(i,1);localStorage.setItem('orcamentos',JSON.stringify(l));carregarSalvos();}
+function compartilhar(){let texto='CALC-ELÉTRICA 5.0\nInfor-TI\n\nORÇAMENTO\nCliente: '+$('cliente').value+'\nTelefone: '+$('telefone').value+'\n\n';itens.forEach(x=>texto+=x.qtd+' x '+x.desc+' - R$ '+moeda(x.qtd*x.valor)+'\n');texto+='\nTOTAL: R$ '+$('total').innerText;if(navigator.share){navigator.share({title:'Orçamento Calc-Elétrica',text:texto}).catch(()=>{});}else if(navigator.clipboard?.writeText){navigator.clipboard.writeText(texto).then(()=>alert('Orçamento copiado. Cole no WhatsApp ou outro aplicativo.')).catch(()=>alert(texto));}else alert(texto);}
+function limparDados(){if(confirm('Apagar orçamentos e quadro de cargas salvos neste aparelho?')){localStorage.removeItem('orcamentos');localStorage.removeItem('quadroCargas');carregarSalvos();renderCargasSalvas();alert('Dados apagados.');}}
+carregarSalvos();renderCargas();renderCargasSalvas();renderHistorico();carregarChecklist();
+lvCarregar();
+
+function obterDadosBackup(){
+ const dados={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k!==null)dados[k]=localStorage.getItem(k);}
+ return {aplicativo:'Calc-Elétrica 5.0',marca:'Infor-TI',versaoBackup:1,exportadoEm:new Date().toISOString(),dados};
+}
+function exportarBackup(){
+ try{
+  const blob=new Blob([JSON.stringify(obterDadosBackup(),null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='Backup-Calc-Eletrica-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  show('backupResult','Backup exportado. Confira se o arquivo foi salvo na pasta de downloads.');
+ }catch(e){show('backupResult','Não foi possível exportar: '+esc(e.message),'error');}
+}
+function importarBackup(){
+ const f=$('backupArquivo').files[0];if(!f){show('backupResult','Selecione um arquivo JSON de backup.','error');return;}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const b=JSON.parse(reader.result);
+   if(!b||b.aplicativo!=='Calc-Elétrica 5.0'||!b.dados||typeof b.dados!=='object'||Array.isArray(b.dados))throw new Error('Arquivo não reconhecido como backup desta calculadora.');
+   if(b.versaoBackup!==1)throw new Error('Versão de backup não suportada ou arquivo incompleto.');
+   const permitidas=['calcHistorico','checkAterramento','quadroCargas','orcamentos','levantamentoCampo'];
+   for(const k of permitidas){
+    if(b.dados[k]!==undefined && typeof b.dados[k]!=='string')throw new Error('Estrutura inválida no item '+k+'.');
+    if(typeof b.dados[k]==='string')JSON.parse(b.dados[k]);
+   }
+   if(!confirm('A restauração substituirá histórico, checklist, quadro de cargas e orçamentos deste aparelho. As preferências de tema serão preservadas. Deseja continuar?'))return;
+   permitidas.forEach(k=>localStorage.removeItem(k));
+   permitidas.forEach(k=>{if(typeof b.dados[k]==='string')localStorage.setItem(k,b.dados[k]);});
+   renderHistorico();carregarChecklist();cargas=JSON.parse(localStorage.getItem('quadroCargas')||'[]');renderCargas();renderCargasSalvas();carregarSalvos();carregarPreferencias();atualizarStatusArmazenamento();
+   show('backupResult','Backup restaurado. Histórico, checklist, quadro de cargas e orçamentos foram atualizados.');
+  }catch(e){show('backupResult','Falha ao restaurar: '+esc(e.message),'error');}
+ };
+ reader.onerror=()=>show('backupResult','Não foi possível ler o arquivo selecionado.','error');
+ reader.readAsText(f);
+}
+function gerarRelatorio(){
+ const cliente=$('relCliente').value.trim()||'Não informado',projeto=$('relProjeto').value.trim()||'Não informado';
+ const local=$('relLocal').value.trim()||'Não informado',resp=$('relResponsavel').value.trim()||'Não informado';
+ const obs=$('relObs').value.trim()||'Sem observações adicionais';
+ let hist=[],quadro=[],orcs=[],checks=[];
+ try{hist=JSON.parse(localStorage.getItem('calcHistorico')||'[]');}catch(e){}
+ try{quadro=JSON.parse(localStorage.getItem('quadroCargas')||'[]');}catch(e){}
+ try{orcs=JSON.parse(localStorage.getItem('orcamentos')||'[]');}catch(e){}
+ try{checks=JSON.parse(localStorage.getItem('checkAterramento')||'[]');}catch(e){}
+ const total=quadro.reduce((a,c)=>a+(Number(c.p)||0)*(Number(c.q)||0),0);
+ const itens=hist.slice(0,30).map(x=>'<tr><td>'+esc(x.data||'')+'</td><td>'+esc(x.tipo||'')+'</td><td>'+esc(x.resumo||'')+'</td></tr>').join('');
+ const linhas=quadro.map(c=>'<tr><td>'+esc(c.n)+'</td><td>'+esc(c.q)+'</td><td>'+esc(c.p)+' W</td><td>'+esc(c.v)+' V</td><td>'+fmt((Number(c.p)||0)*(Number(c.q)||0),0)+' W</td></tr>').join('');
+ const marcados=checks.filter(x=>x.feito).length;
+ const html='<div class="result"><h3>RELATÓRIO — CALC-ELÉTRICA 5.0</h3><p><b>Cliente:</b> '+esc(cliente)+'<br><b>Projeto:</b> '+esc(projeto)+'<br><b>Local:</b> '+esc(local)+'<br><b>Responsável informado:</b> '+esc(resp)+'<br><b>Data:</b> '+new Date().toLocaleString('pt-BR')+'</p><h3>1. Quadro de cargas</h3>'+(quadro.length?'<table><tr><th>Carga</th><th>Qtd.</th><th>Potência unit.</th><th>Tensão</th><th>Subtotal</th></tr>'+linhas+'</table><p><b>Potência cadastrada:</b> '+fmt(total,0)+' W ('+fmt(total/1000)+' kW)</p>':'<p>Nenhum quadro salvo.</p>')+'<h3>2. Histórico (últimos 30)</h3>'+(hist.length?'<table><tr><th>Data</th><th>Ferramenta</th><th>Resumo</th></tr>'+itens+'</table>':'<p>Nenhum cálculo registrado.</p>')+'<h3>3. Orçamentos</h3><p>'+orcs.length+' orçamento(s) salvo(s).</p><h3>4. Checklist de aterramento</h3><p>'+marcados+' de '+checks.length+' itens marcados.</p><h3>5. Levantamento de campo</h3><p>'+(JSON.parse(localStorage.getItem('levantamentoCampo')||'null')?.ambientes?.length||0)+' ambiente(s) cadastrado(s).</p><h3>6. Observações</h3><p>'+esc(obs).replace(/\\n/g,'<br>')+'</p><hr><p><b>Limitação:</b> documento de apoio gerado a partir dos dados cadastrados. Não representa laudo, ART/RRT, certificação ou declaração automática de conformidade. Conferir cálculos, dados dos fabricantes e normas vigentes com profissional legalmente habilitado.</p></div>';
+ $('relPreview').innerHTML=html;
+}
+function imprimirRelatorio(){
+ gerarRelatorio();
+ const w=window.open('','_blank');
+ if(!w){show('relPreview','O navegador bloqueou a janela de impressão. Permita pop-ups para este arquivo.','warning');return;}
+ w.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório Calc-Elétrica</title><style>body{font:14px Arial;color:#111;margin:28px}h3{margin-top:22px}table{width:100%;border-collapse:collapse;margin:12px 0}td,th{border:1px solid #777;padding:7px;text-align:left}th{background:#eee}.result{line-height:1.55}</style></head><body>'+ $('relPreview').innerHTML +'</body></html>');
+ w.document.close();w.focus();setTimeout(()=>w.print(),300);
+}
+
+
+// FASE 7 — levantamento de campo e estimativa preliminar de cabos
+let lvAmbientes=[];
+const lvN=id=>{const x=Number($(id)?.value);return Number.isFinite(x)?x:0;};
+function lvAdicionarAmbiente(){
+ const nome=$('lvAmbiente').value.trim(),dist=lvN('lvAmbDist');
+ const ids=['lvT10','lvT20','lvTDupla','lvLuz','lvLamp','lvSimp','lvPar','lvInter','lvDuplo'];
+ const vals=ids.map(lvN);
+ if(!nome||!Number.isFinite(dist)||dist<0||vals.some(v=>v<0||!Number.isInteger(v))){show('lvResultado','Informe o nome, distância válida e quantidades inteiras não negativas.','error');return;}
+ if(vals.reduce((a,b)=>a+b,0)===0){show('lvResultado','Adicione ao menos um ponto ou equipamento no ambiente.','error');return;}
+ lvAmbientes.push({nome,dist,t10:vals[0],t20:vals[1],tDupla:vals[2],luz:vals[3],lamp:vals[4],simp:vals[5],par:vals[6],inter:vals[7],duplo:vals[8],obs:$('lvObs').value.trim()});
+ $('lvAmbiente').value='';ids.forEach(id=>$(id).value=0);$('lvAmbDist').value=dist;$('lvObs').value='';lvRenderAmbientes();show('lvResultado','Ambiente adicionado ao levantamento.');
+}
+function lvRenderAmbientes(){
+ $('lvListaAmbientes').innerHTML=lvAmbientes.map((a,i)=>'<div class="item"><button onclick="lvAmbientes.splice('+i+',1);lvRenderAmbientes()">Excluir</button><b>'+esc(a.nome)+'</b><br>Distância: '+fmt(a.dist)+' m • T10A: '+a.t10+' • T20A: '+a.t20+' • duplas: '+a.tDupla+' • iluminação: '+a.luz+' • lâmpadas: '+a.lamp+'<br>Interruptores simples: '+a.simp+' • paralelos: '+a.par+' • intermediários: '+a.inter+' • duplos/triplos: '+a.duplo+(a.obs?'<br>Obs.: '+esc(a.obs):'')+'</div>').join('')||'<p class="small">Nenhum ambiente cadastrado.</p>';
+}
+function lvCabos(){
+ const reserva=lvN('lvReserva')/100,bt=Number($('lvBitTom').value),bl=Number($('lvBitLuz').value),br=Number($('lvBitRet').value);
+ const linhas={}; const add=(func,bit,cor,metros)=>{if(metros<=0)return;const k=func+'|'+bit+'|'+cor;linhas[k]=(linhas[k]||0)+metros*(1+reserva);};
+ let pontosTom=0,pontosLuz=0,totalDist=0;
+ lvAmbientes.forEach(a=>{
+  const tomadas=a.t10+a.t20+(a.tDupla*2);pontosTom+=tomadas;pontosLuz+=a.luz;
+  // Estimativa por ponto: ida e volta dos condutores ativos + PE, usando distância QDC-ambiente.
+  // Retornos de iluminação são estimados separadamente conforme número de comandos informado.
+  add('Tomadas — fase',bt,'preto/vermelho',a.dist*tomadas);
+  add('Tomadas — neutro',bt,'azul-claro',a.dist*tomadas);
+  add('Tomadas — proteção PE',bt,'verde ou verde/amarelo',a.dist*tomadas);
+  add('Iluminação — fase',bl,'preto/vermelho',a.dist*a.luz);
+  add('Iluminação — neutro',bl,'azul-claro',a.dist*a.luz);
+  add('Iluminação — proteção PE',bl,'verde ou verde/amarelo',a.dist*a.luz);
+  const comandos=Math.max(a.luz,a.simp+a.par+a.inter+a.duplo);
+  add('Iluminação — retorno',br,'branco/cinza/laranja (identificado)',a.dist*comandos);
+  totalDist+=a.dist;
+ });
+ return {linhas,pontosTom,pontosLuz,totalDist,reserva,bt,bl,br};
+}
+function lvCalcularCabos(){
+ if(!lvAmbientes.length){show('lvResultado','Cadastre pelo menos um ambiente antes de calcular.','error');return;}
+ const r=lvCabos(),mat=$('lvMaterial').value;
+ let rows=Object.entries(r.linhas).map(([k,v])=>{const [func,bit,cor]=k.split('|');return '<tr><td>'+esc(func)+'</td><td>'+bit+' mm²</td><td>'+esc(cor)+'</td><td>'+fmt(v,1)+' m</td><td>'+mat+'</td></tr>';}).join('');
+ const soma=Object.values(r.linhas).reduce((a,b)=>a+b,0);
+ let html='<div class="result"><h3>ESTIMATIVA PRELIMINAR DE CABOS</h3><p><b>Obra:</b> '+esc($('lvCliente').value||'Não informado')+'<br><b>Alimentação:</b> '+esc($('lvFases').selectedOptions[0].text)+' • '+esc($('lvTensao').value)+'<br><b>Ambientes:</b> '+lvAmbientes.length+' • tomadas consideradas: '+r.pontosTom+' • pontos de iluminação: '+r.pontosLuz+'<br><b>Reserva aplicada:</b> '+fmt(r.reserva*100,0)+'%</p><table><tr><th>Uso</th><th>Bitola</th><th>Cor de identificação</th><th>Quantidade</th><th>Material</th></tr>'+rows+'</table><p class="total">Total estimado: '+fmt(soma,1)+' m de condutores</p></div>';
+ html+='<div class="warning"><b>Premissas e limitações:</b> cálculo aproximado por quantidade de pontos × distância QDC-ambiente, com reserva informada. Não inclui necessariamente subidas/descidas, derivações, circuitos compartilhados, retornos múltiplos, condutores de comando, alimentação entre quadros, sobras por cortes, caminhos diferentes ou perdas reais. Para tomadas duplas, foram considerados dois pontos. O PE foi estimado por ponto para fins de orçamento; a quantidade e seção finais devem ser confirmadas pelo projeto.</div>';
+ html+='<div class="warning"><b>Identificação de cores:</b> azul-claro para neutro e verde ou verde/amarelo exclusivamente para PE; fases e retornos devem usar cores permitidas e ser identificados sem confusão com neutro/PE. A cor real deve respeitar a norma e o padrão da instalação. A seção selecionada nesta tela é preliminar e não foi validada por capacidade de condução, queda de tensão ou curto-circuito.</div>';
+ html+='<p class="small">Status normativo: <b>Dados insuficientes para concluir.</b> Para validar bitolas e proteções ainda são necessários, por circuito, potência/corrente, tensão, método de instalação, isolação, temperatura, agrupamento, comprimento efetivo, queda admissível, esquema de aterramento, corrente de curto-circuito e dados dos dispositivos. Conferir NBR 5410 e normas específicas aplicáveis.</p>';
+ $('lvResultado').innerHTML=html;try{localStorage.setItem('levantamentoCampo',JSON.stringify({cliente:$('lvCliente').value,telefone:$('lvTelefone').value,local:$('lvLocal').value,responsavel:$('lvResponsavel').value,fases:$('lvFases').value,tensao:$('lvTensao').value,reserva:lvN('lvReserva'),bitTom:$('lvBitTom').value,bitLuz:$('lvBitLuz').value,bitRet:$('lvBitRet').value,material:$('lvMaterial').value,ambientes:lvAmbientes,resultado:{linhas:r.linhas,total:soma}}));}catch(e){};
+ addHistory('Levantamento de campo','Ambientes='+lvAmbientes.length+'; cabos estimados='+fmt(soma,1)+' m');
+}
+function lvSalvar(){
+ try{localStorage.setItem('levantamentoCampo',JSON.stringify({cliente:$('lvCliente').value,telefone:$('lvTelefone').value,local:$('lvLocal').value,responsavel:$('lvResponsavel').value,fases:$('lvFases').value,tensao:$('lvTensao').value,reserva:lvN('lvReserva'),bitTom:$('lvBitTom').value,bitLuz:$('lvBitLuz').value,bitRet:$('lvBitRet').value,material:$('lvMaterial').value,ambientes:lvAmbientes}));show('lvResultado','Levantamento salvo neste aparelho. Faça backup para evitar perda de dados.');atualizarStatusArmazenamento();}catch(e){show('lvResultado','Não foi possível salvar: '+esc(e.message),'error');}
+}
+function lvCarregar(){try{const d=JSON.parse(localStorage.getItem('levantamentoCampo')||'null');if(!d)return;$('lvCliente').value=d.cliente||'';$('lvTelefone').value=d.telefone||'';$('lvLocal').value=d.local||'';$('lvResponsavel').value=d.responsavel||'';$('lvFases').value=d.fases||'monofasico';$('lvTensao').value=d.tensao||'127 V';$('lvReserva').value=d.reserva??10;$('lvBitTom').value=d.bitTom||'2.5';$('lvBitLuz').value=d.bitLuz||'1.5';$('lvBitRet').value=d.bitRet||'1.5';$('lvMaterial').value=d.material||'Cobre';lvAmbientes=Array.isArray(d.ambientes)?d.ambientes:[];lvRenderAmbientes();}catch(e){}}
+function lvCompartilharResumo(){
+ const d=JSON.parse(localStorage.getItem('levantamentoCampo')||'null');if(!d){show('lvResultado','Salve o levantamento ou calcule a estimativa antes de compartilhar.','error');return;}
+ let t='CALC-ELÉTRICA 5.0 — LEVANTAMENTO DE CAMPO\nCliente: '+(d.cliente||'Não informado')+'\nLocal: '+(d.local||'Não informado')+'\nAlimentação: '+d.fases+' / '+d.tensao+'\nAmbientes:\n';d.ambientes.forEach(a=>t+='- '+a.nome+': '+a.dist+' m; T10A '+a.t10+', T20A '+a.t20+', duplas '+a.tDupla+', iluminação '+a.luz+'\n');
+ if(navigator.share)navigator.share({title:'Levantamento elétrico',text:t}).catch(()=>{});else if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>show('lvResultado','Resumo copiado. Cole no WhatsApp.')).catch(()=>show('lvResultado',esc(t)));else show('lvResultado',esc(t));
+}
+
+</script>
+</body></html>

@@ -1,0 +1,13 @@
+CALC-ELÉTRICA 5.0 — FASE 6 — PACOTE PWA CORRIGIDO
+
+Este pacote corrige a posição do registro do Service Worker. O código de ativação offline fica depois do script principal da calculadora, sem interromper suas funções.
+
+PUBLICAÇÃO/INSTALAÇÃO:
+1. Publique o conteúdo desta pasta na raiz do site HTTPS (não publique uma pasta aninhada).
+2. Abra a página principal index.html pelo Chrome no Android.
+3. Aguarde carregar e escolha Instalar app / Adicionar à tela inicial.
+4. Abra o aplicativo instalado.
+
+Se já instalou uma versão anterior: remova o ícone antigo, abra o endereço do site, atualize a página (ou limpe os dados/cache do site) e instale novamente.
+
+Faça backup dos dados da calculadora antes de limpar os dados do navegador ou desinstalar.
